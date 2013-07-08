@@ -15,6 +15,8 @@ The remarkable layers and elements are the following:
 10. [Relations](#relations)
 11. [Opinions] (#opinions)
 
+![KAF diagram](https://raw.github.com/opener-project/kaf/master/kaf-21.png)
+[KAF diagram](https://raw.github.com/opener-project/kaf/master/kaf-21.png)
 
 # Kaf root element <span id="root"></span>
 
@@ -152,6 +154,92 @@ Terms refer to previous word forms (and groups multi-words) and attach lemma, pa
 `<term>` elements have the following sub-element:
 * span: this element spans the target word. Target elements are used to refer to the target word, using word ids (wid). If the term is a multiword, multiple target elements are used.
 
+## Sentiment features
+
+The term layer represents sentiment information which is context-independent and that can be found in a sentiment lexicon. It is related to concepts expressed by words/ terms (e.g. beautiful) or multi-word expressions (e. g. out of order). We provide possibilities to store sentiment information at word level and at sense/synset level. In the latter case, the sentiment information is included in the “external_reference” section and a WSD process may identify the correct sense with its sentiment information. The extension contains the following information categories.
+
+`<sentiment>` elements have the following sub-element:
+* Resource: identifier and reference to an external sentiment resource 
+* Polarity: Refers to the property of a word to express positive, negative or no sentiment. These values are possible: 
+    * Positive
+    * Negative
+    * Neutral
+    * Or numerical value on a numerical scale
+* Strength: refers to the strength of the polarity
+    * Weak
+    * Average
+    * Strong
+    * Or Numerical value
+* Subjectivity: refers to the property of a words to express an opionion (or not)
+    * Subjective/Objective
+    * Factual/opinionated
+* Sentiment_semantic_type: refers to a sentiment-related semantic type
+    * Aesthetics_evaluation
+    * Moral_judgment
+    * Emotion
+    * etc
+* Sentiment modifier: refers to words which modify  the polarity of another word
+    * Intensifier/weakener polarity shifter
+* Sentiment_marker: refers to words which themselves do not carry polarity, but are kind of vehicles of it
+    * Find, think, in my opinion, according to....
+* Sentiment_product_feature: refers to a domain; mainly used in feature-based sentiment analysis
+    * Values are related to specific domain. For the tourist domain, for example, staff, cleanliness, beds, bathroom, transportation, location, etc.. 
+
+### Example 
+
+**Beautiful**	
+polarity = positive; 
+strength=average;
+subjectivity=subjective;
+sentiment_semantic_type=aesthetics_evaluation;
+sentiment_modifier=””;
+sentiment_product_feature=general;
+
+**Valley**		
+polarity=negative;
+strength=average;
+subjectivity=factual;
+sentiment_semantic_type=””; 
+sentiment_modifier=””;
+sentiment_product_feature=beds;
+
+**Very**
+polarity=””;
+strength=””;
+subjectivity=””;
+sentiment_semantic_type=””;
+sentiment_modifier=”intensifier”; 
+sentiment_product_feature=””
 
 
+### KAF Example 
+
+>     <term tid="t2" lemma="nice" pos="G” type="open">
+>       <sentiment resource="VUA_polarityLexicon_word" polarity="positive" strength="average" 
+>           subjectivity="subjective"
+>           sentiment_semanrtic_type="behaviour/trait"
+>           sentiment_product_feature="" />
+>       <span>
+>         <id>w2</id>
+>       </span>
+>       <externalReferences/>
+>     </term>
+
+>     <term tid="t5" lemma="warm" pos="G" type="open">
+>       <sentiment/>
+>       <span> <id>w5</id></span>
+>       <externalReferences>
+>         <externalRef resource="WN-ENG" ref="c_1009" conf="0.38">
+>           <sentiment resource="VUA_polarityLexicon_synset" polarity="positive" strength="average" 
+>              subjectivity="subjective"
+>              sentiment_semanrtic_type="behaviour/traitEvaluation" 
+>              sentiment_feature="" />
+>         </externalRef>
+>         <externalRef resource="WN-ENG" ref="c_1008" conf="0.31">
+>           <sentiment resource="VUA_polarityLexicon_synset" polarity="positive" strength="average" 
+>              subjectivity="objective"
+>              sentiment_semanrtic_type="temperature" sentiment_product_feature=""/>
+>         </externalRef>
+>       </externalReferences>
+>     </term>
 
