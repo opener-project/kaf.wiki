@@ -770,3 +770,88 @@ After breakfast at the Elia Beach Hotel, I and my wife had a walk to Mykonos. Th
 >       </coref>
 >     </coreferences> 
 
+# Features of sentiment analysis
+Features of hotels may be properties (like cleanliness. location, view) or categories (like rooms, bathrooms, staff). A property is an abstract feature (i.e. view and location), a category instead is a more concrete and real feature (i.e. staff and rooms). A category may have a relation with a properties (i.e. the view in the rooms is good). In that case, the relation will be included in the <relations> layer. Properties don’t have relation with categories (i.e. “the room in the view” does not make sense)
+
+`<features>` element may contain a `<properties>` element and a `<categories>` element..
+
+`<properties>` element contains one or more `<property>` elements. A `<property>` element has the following attributes:
+* pid: the unique identifier of the property
+* lemma: lemma of the property
+`<categories>` element contains one or more `<category>` elements. A `<category>` element has the following attributes:
+* cid: the unique identifier of the category
+* lemma: lemma of the category
+`<property>` and `<category>` elements have the following sub-elements: 
+* references: this element contains one or more reference elements
+* externalReferences (optional): this element contains one or more externalRef elements
+A `<span>` sub-element can be used to reference the different occurrences of the same property or category in the document, using target elements to refer to the target terms. If the feature is composed by multiple words, multiple target elements are used.
+
+The optional `<externalRef>` sub-element (see 3.4.3) is used to associate terms to external lexical or semantic resources, such as elements of a Knowledge base. `<externalRef>` element have the following attributes: 
+
+* resource (required): indicates the identifier of the resource referred to. 
+* reference (required): code of the referred element. 
+* confidence (optional): a floating number between 0 and 1. Indicates the confidence weight of the association.
+
+**Example**
+
+Nothing special really. Comfortable and clean but very boring decor in comparison to other NH hotels. I stayed in NH in Brussels and Zurich and I really liked them because of their modern and stylish design and big rooms. This one was just like any other hotel. Basic rooms with basic and dull decor - bit disappointng. The customer service was average. The rate was very expensive and I stll had to pay for Internet and 20 euros for breakfast!!! It was good but way overpriced! The best thing about the hotel was the location - city centre, 2min from a metro stop.
+
+
+>     <features>
+>       <properties>
+>         ...
+>         <property pid=”p1” lemma=”customer services”>
+>           <references>
+>             <span>
+>               <target id=”t58” />
+>               <target id=”t59” />
+>             </span>
+>           </references>
+>         </property>
+>         <property pid=”p2” lemma=”rate”>
+>           <references>
+>             <span>
+>               <target id=”t63” />
+>             </span>
+>           </references>
+>         </property>
+>         <property pid=”p3” lemma=”location”>
+>           <references>
+>             <span>
+>               <target id=”t94” />
+>             </span>
+>           </references>
+>         </property>
+>         ...
+>       </properties>
+
+>       <categories>
+>         ...
+>         <category cid=”c1” lemma=”room”>
+>           <references>
+>             <span>
+>               <target id=”t39” />
+>             </span>
+>             <span>
+>               <target id=”t49” />
+>             </span>
+>           </references>
+>         </category>
+>         <category cid=”c2” lemma=”internet”>
+>           <references>
+>             <span>
+>               <target id=”t74” />
+>             </span>
+>           </references>
+>         </category>
+>         <category cid=”c3” lemma=”breakfast” />
+>           <references>
+>             <span>
+>               <target id=”t79” />
+>             </span>
+>           </references>
+>         </category>
+>         ...
+>       </categories>
+>     </features>
+
