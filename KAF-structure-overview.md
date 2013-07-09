@@ -421,3 +421,282 @@ Components of multiword terms should all have the term identifier of the whole w
 >       </term>
 >     </terms>
 
+# Dependencies
+Dependencies represent dependency relations among terms. Each dependency is represented by an empty <dep> element and span previous terms. The <dep> element has the following attributes:
+
+* from: term id of the source element 
+* to: term id of the target element 
+* rfunc: relational function. One of: `subj´ (grammatical subject), `obj´ (objects and/or complements), or `mod´ (modifier of noun or verb)
+* mod: indicates the word introducing the dependent in a head- modifier relation. For instance:
+mod(by,gift,Peter) 	 	the gift of a book by Peter
+mod(of,examination,patient) 	 the examination of the patient 
+* subj: indicates the subject in the grammatical relation Subject-Predicate. For instance:	
+subj(arrive,John,_) 	 John arrived in Paris
+subj(employ,Microsoft,_) 	 Microsoft employed 10 C programmers
+subj(employ,Paul,obj) 	 Paul was employed by Microsoft 
+* csubj, xsubj, ncsubj: The Grammatical Relations (RL) s csubj and xsubj may be used for clausal subjects, controlled from within, or without, respectively. ncsubj is a non-clausal subject. For instance:
+xsubj(win,require,_) 	 to win the America’s Cup requires heaps of cash 
+* dobj: Indicates the object in the grammatical relation between a predicate and its direct object. For instance:
+dobj(read,book,_) 	 read books
+* iobj: The relation between a predicate and a non-clausal complement introduced by a preposition; type indicates the preposition introducing the dependent. For instance:
+iobj(in,arrive,Spain) 	 arrive in Spain
+iobj(into,put,box) 	 put the tools into the box
+iobj(to,give,poor) 	 give to the poor 
+* obj2: The relation between a predicate and the second non-clausal complement in ditransitive constructions. For instance:
+obj2(head,dependent) 	 
+obj2(give,present) 	 give Mary a present
+obj2(mail,contract) 	 mail Paul the contract 
+* case (optional): declension case
+
+There is no requirement that the dependency graph be complete but it should not have any directed circles.
+Example of dependency relation annotations:
+
+>     <deps>
+>       <!-- subj(teach, John) -->
+>       <dep from="t1" to="t2" rfunc="subj" />
+>       <!-- dobj(teach, Mathematics) -->
+>       <dep from="t3" to="t2" rfunc="dobj" />
+>       <!-- iobj(teach, New_York) -->
+>       <dep from="t8" to="t2" rfunc="iobj" />
+>     </deps>
+
+# Chunks
+
+Chunks are noun, verb or prepositional phrases, spanning terms.
+`<chunk>` elements have the following attributes: 
+* cid: unique identifier 
+* head: the chunk head’s term id 
+* phrase: type of the phrase
+* case (optional): declension case 
+
+Example of chunk annotations:
+
+>     <chunks>
+>       <!-- John -->
+>       <chunk cid="c1" head="t1" phrase="NP">
+>         <span><target id="t1"/></span>
+>       </chunk>
+>       <!-- taught -->
+>       <chunk cid="c2" head="t2" phrase="V">
+>         <span><target id="t2"/></span>
+>       </chunk>
+>       <!-- Mathematics -->
+>       <chunk cid="c3" head="t3" phrase="NP">
+>         <span><target id="t3"/></span>
+>       </chunk>
+>       <!-- 20 minutes -->
+>       <chunk cid="c5" head="t5" phrase="NP">
+>         <span><target id="t4"/><target id="t5"/></span>
+>       </chunk>
+>       <!-- every -->
+>       <chunk cid="c6" head="t6" phrase="R">
+>         <span><target id="t6"/></span>
+>       </chunk>
+>       <!-- every Monday -->
+>       <chunk cid="c7" head="t7" phrase="NP">
+>         <span><target id="t6"/><target id="t7"/></span>
+>       </chunk>
+>       <!-- in New York -->
+>       <chunk cid="c9" head="t9" phrase="PP">
+>         <span><target id="t8"/><target id="t9"/></span>
+>       </chunk>
+>     </chunks>
+
+# Named Entities
+A named entity is a term (or a multiword) that clearly identifies one item. The optional Named Entity layer is used to reference terms that are named entities. 
+The Named Entity layer may be used either for referencing single mentioned entities or for referencing multi-mentioned entities: in the latter case, the layer creates clusters of term spans, which we call mentions, each mention referencing the same entity. 
+
+We currently use 8 entity types in total, distributed as the 4 class models for CoNLL and the 7 class model for MUC. The table below  shows the two models. In OpeNER, we at least offer one 4 class CoNLL type of model for every language and, whenever possible and depending on training set availability, a MUC 7 class type of model too. It could also be possible a combination of these and other datasets. 
+
+CoNLL basic list of entities:
+* Basic
+* Location
+* Person
+* Organization
+* Misc
+
+MUC advanced list of entities
+* Advanced
+* Location
+* Person
+* Organization
+* Date
+* Time
+* Percent
+* Money
+
+A named entity element has the following attributes: 
+* eid: the id for the named entity
+* type :  type of the named entity. Currently, 8 values are possible: 
+* Person
+* Organization
+* Location
+* Date
+* Time
+* Money
+* Percent
+* Misc 
+
+Every named entity could have other optional attributes. The following table display some cases.
+
+<table>
+<tr>
+<th>Type</th><th>Optional attributes</th>
+</tr>
+<tr>
+<td>ORGANIZATION	</td><td>subtype = ”company”</td>
+</tr>
+<tr>
+<td>LOCATION</td><td>	subtype = type of location (i.e.  ”street”, “city”, “country”)</td>
+</tr>
+<tr>
+<td>DATE</td><td>	dateISO  = ”2012/12/31”</td>
+</tr>
+<tr>
+<td>TIME</td><td>	timeISO  = ”15:38:00”</td>
+</tr>
+<tr>
+<td>MONEY	</td><td>moneyISO  =  ”100 EUR”</td>
+</tr>
+<tr>
+<td>MISC</td><td>	subtype = ”car”
+country : car registration code</td>
+</tr>
+<tr>
+<td>MISC</td><td>	subtype = ”phone”
+phonetype: type of the phone number (i.e. “imei”, “mobile”, “landline”)
+country: the country code</td>
+</tr>
+<tr>
+<td>MISC	</td><td>subtype = ”personal”
+cardtype: type of the personal card (i.e. “passport”, “idcard”, “driver_license”)
+country: the country code</td>
+</tr>
+<tr>
+<td>MISC	</td><td>subtype = ”banking”
+banktype: type of bank entity (i.e. “iban”, “ccard”, “account”)
+country: the country code</td>
+</tr>
+<tr>
+<td>MISC</td><td>	subtype = ”internet”
+nettype: type of the network entity (i.e. “ipaddress”, “macaddress”, “email”, “url”)</td>
+</tr>
+</table>
+
+A named entity element have the following sub-elements: 
+* references: this element contains one or more span elements
+* externalReferences (optional): this element contains one or more externalRef elements
+
+A `<span>` sub-element can be used to reference the different occurrences of the same named entity in the document or mentions of it, using the target elements to refer to the target terms. If the entity is composed by multiple words, multiple target elements are used. The `<target>` element has the following attributes:
+* id: tid that refers to the target term.
+* head (optional): a “yes” value indicates that the term is the head of the mention.
+
+
+The optional <externalRef> sub-element (see 3.4.3) is used to associate terms to external lexical or semantic resources, such as elements of a Knowledge base. <externalRef> element have the following attributes: 
+* resource (required): indicates the identifier of the resource referred to. 
+* reference (required): code of the referred element. 
+* confidence (optional): a floating number between 0 and 1. Indicates the confidence weight of the association.
+
+Example
+>     <entities>
+>       <entity type=”person” eid=”e1” >
+>        ....
+>       </entity>
+>       <entity type=”organization” eid=”e2”>
+>        ....
+>       </entity>
+>       <entity type=”date” eid=”e3”>
+>        ....
+>       </entity>
+>     </entities>
+
+## Examples of entity annotation
+### Example 1
+>     <entities>
+>       <entity type=”person” eid=”e1”>
+>         <references>
+>           <!-- John Smith -->
+>           <span>
+>             <target id=”t1”/>
+>             <target id=”t2”/>
+>           </span>
+>           <!-- Him -->
+>           <span>
+>             <target id=”t15”/>
+>           </span>
+>         </references>
+>         <externalReferences>
+>           <externalReference confidence=”0.7” reference=”13982343” resource=”JRCNames”/>
+>           <externalReference confidence=”0.3” reference=”834354” resource=”JRCNames”/>
+>         </externalReferences>
+>       </entity>
+
+>       <entity type=”location” subtype=”street” eid=”e2”>
+>         <references>
+>          <!-- London -->
+>           <span>
+>             <target id=”t12” head=”yes”/>
+>           </span>
+>           <!-- The capital city of England -->
+>           <span>
+>             <target id=”t1” head=”yes”/>
+>             <target id=”t2” head=”yes”/>
+>             <target id=”t3” head=”yes”/>
+>             <target id=”t4” head=”yes”/>
+>             <target id=”t5” head=”yes”/>
+>           </span>
+>         </references>
+>         <externalReferences>
+>           <externalReference reference="ref01011020" resource="GeoNames"/>
+>         </externalReferences>
+>         <externalReferences>
+>           <externalReference reference="http://wwww.wikipedia.com/London" resource="Wikipedia"/>
+>         </externalReferences>
+>       </entity>
+>     </entities>
+
+
+### Example 2
+After breakfast at the Elia Beach Hotel, I and my wife had a walk to Mykonos. There we were picked up and driven to Piraeus Port, where we had lunch with Mr. Vernicos at the Marine Club.
+
+>     <entities>
+>       <entiy eid=”e1” type=”organization”>
+>         <!-- Elia Beach Hotel -->
+>         <span>
+>           <target id=”t5”/>
+>           <target id=”t6”/>
+>           <target id=”t7”/>
+>         </span>
+>       </entity>
+>       <entiy eid=”e2” type=”location”>
+>         <!-- Mykonos -->
+>         <span>
+>           <target id=”t16”/>
+>         </span>
+>         <!-- There -->
+>         <span>
+>           <target id=”t17”/>
+>         </span>
+>       </entity>
+>       <entiy eid=”e3” type=”location”>
+>         <!-- Piraeus Port -->
+>         <span>
+>           <target id=”t25”/>
+>           <target id=”t26”/>
+>         </span>
+>       </entity>
+>       <entiy eid=”e4” type=”person”>
+>         <!—Mr. Vernicos -->
+>         <span>
+>           <target id=”t32”/>
+>           <target id=”t33”/>
+>     </span>
+>       </entity>
+>       <entiy eid=”e5” type=”location”>
+>         <!-- Piraeus Port -->
+>         <span>
+>           <target id=”t36”/>
+>           <target id=”t37”/>
+>         </span>
+>       </entity>
+>     </entities>
