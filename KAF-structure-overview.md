@@ -30,8 +30,15 @@ The remarkable layers and elements are the following:
 11. [Opinions] (#opinions)
     + [Ways of working with the sentiment-related KAF layers](#opinions-ways)
 
+---
+
+##[KAF full example](https://github.com/opener-project/kaf/wiki/KAF-full-example)
+
+##[KAF DTD](https://github.com/opener-project/kaf/blob/master/kaf-21.dtd)
+
+##[KAF diagram, full size](https://raw.github.com/opener-project/kaf/master/kaf-21.png)
+
 ![KAF diagram](https://raw.github.com/opener-project/kaf/master/kaf-21.png)
-[KAF diagram](https://raw.github.com/opener-project/kaf/master/kaf-21.png)
 
 ---
 # Kaf root element <span id="root"></span>
@@ -396,6 +403,8 @@ The `<component>` elements have the following attributes:
 Components of multiword terms should all have the term identifier of the whole word before the full stop, and an integer after it, increasing in linear order.
 
 ## Examples of term annotation <span id="terms-example"></span>
+[Back to index](#index)
+
 >     <terms>
 >       <term tid="t1" lemma="John" pos="R">
 >         <span><target id="w1"/></span>
