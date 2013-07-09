@@ -1002,7 +1002,7 @@ Example
 # Opinions <span id="opinions"></span>
 [Back to index](#index)
 
-The sentiment related information in KAF is represented at two levels: the (already existing) term layer and a (new) opinion layer. The term layer represents information copied from an external source like the sentiment lexicon. Information can be stored at both word and sense-synset level. Sentiment information in the term layer is the building block for the sentiment analysis tool which then tries to generate information needed to fill the slots (opinion holder, opinion target, opinion epression) of an opinion triplet. These triplets are represented in the opinion layer. Starting from these triplets, final sentiment analysis results can be calculated.
+The sentiment related information in KAF is represented at two levels: the (already existing) term layer and a (new) opinion layer. The term layer represents information copied from an external source like the sentiment lexicon. Information can be stored at both word and sense-synset level. Sentiment information in the term layer is the building block for the sentiment analysis tool which then tries to generate information needed to fill the slots (opinion holder, opinion target, opinion expression) of an opinion triplet. These triplets are represented in the opinion layer. Starting from these triplets, final sentiment analysis results can be calculated.
 Basic forms of sentiment analysis where polarity is aggregated at sentence or document level may ignore the opinion layer triplets and make use of the term level sentiment only. In these cases (for example, polarity classification of product reviews) , opinion target (i. e. the product) and opinion holder (i. e. the reviewer) are known on beforehand. However, when more complex sentiment analysis is performed, the opinion triplets are needed. An example of such an analysis, is product feature-based SA where the target of the opinion is not just the product but some specific feature of the product. Another example concerns the analysis of , for example, news or blogs where different people (i. e. opinion holders) may have different opinions about different targets. In those cases, aggregation of the polarity values found in the text, is not enough.
 
 
@@ -1023,7 +1023,7 @@ The `<opinion>` layer consists of the following subelement:
 * strength:  refers to the strength of the expression
 * subjectivity:  refers to whether an expression is subjective or not
 * sentiment_semantic_type:  refers to sentiment related semantic types like emotion, judgment, belief, speculation
-* sentiment_product_feature :  refers to specific features of entities, to be used in feature/aspect-based sentiment analysis
+* sentiment_product_feature:  refers to specific features of entities, to be used in feature/aspect-based sentiment analysis
 
 The fillers of the three elements (holder, target, type) can be found in one sentence or in different ones (cf. ex. 1). Moreover, one sentence can contain multiple opinion triplets (cf. ex. 2).
 
@@ -1033,12 +1033,12 @@ The fillers of the three elements (holder, target, type) can be found in one sen
 Vicky Masing,`"http://twitter.com/VickyMasing/statuses/245094342799286273"`,2012-09-10T10:13:24Z,"english","Fountain of Bellagio Las Vegas. One has got to witness that magical show. Definitely beautiful, definitely mesmerizing."
 
 **opinion expression:** Definitely beautiful, definitely mesmerizing.<br/>
-**polarity:** positive <br/>
-**strength:** strong <br/>
-**sentiment_semantic_type:** evaluation <br/>
-**sentiment_product_feature:** ”” <br/>
-**opinion holder:** Speaker/Writer <br/>
-**opinion target:** Fountain of Bellagio Las Vegas <br/>
+**polarity (optional):** positive <br/>
+**strength (optional):** strong <br/>
+**sentiment_semantic_type (optional):** evaluation <br/>
+**sentiment_product_feature (optional):** ”” <br/>
+**opinion holder (optional):** Speaker/Writer <br/>
+**opinion target (optional):** Fountain of Bellagio Las Vegas <br/>
 
 (2)
 We stayed at The Toren as a transit hotel for our trip from saudi arabia to USA, the hotel was just amazing in all aspects,
