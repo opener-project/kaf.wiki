@@ -1,3 +1,5 @@
+# Index
+<span id="index"></span>
 KAF is structured by layers. Each layer is usually the result of a particular analysis module of the chain.
 Some layers has pointers to other layers' elements through the elements' ids, which is done using "span" elements. Also some layers (the more basic ones) are a prerrequisite for the processes that produce some other layers (the more advanced ones).
 
@@ -5,6 +7,10 @@ The remarkable layers and elements are the following:
 
 1. [KAF root element](#root)
 2. [KAF Header](#kaf-header)
+    1. [fileDesc element](#filedesc)
+    + [public element](#public-elem)
+    + [Linguistic Processors](#ling-proc)
+    + [Example of header](#header-example)
 3. [WordForms](#wordforms)
 4. [Terms](#terms)
     1. [Part-of-Speech codes](#pos)
@@ -12,19 +18,24 @@ The remarkable layers and elements are the following:
     + [External references](#ext-ref)
     + [Compound terms](#compound)
     + [Multiword terms](#multiword)
-    + [Examples of term annotation](#examples-terms)
+    + [Examples of term annotation](#terms-example)
 5. [Dependencies](#dependencies)
 6. [Chunks](#chunks)
 7. [Named entities](#nerc)
+    + [Example of entity annotation](#entity-example)
 8. [Coreference](#coref)
+    + [Example of coreference annotation](#coref-example)
 9. [Features of sentiments] (#features)
 10. [Relations](#relations)
 11. [Opinions] (#opinions)
+    + [Ways of working with the sentiment-related KAF layers](#opinions-ways)
 
 ![KAF diagram](https://raw.github.com/opener-project/kaf/master/kaf-21.png)
 [KAF diagram](https://raw.github.com/opener-project/kaf/master/kaf-21.png)
 
+---
 # Kaf root element <span id="root"></span>
+[Back to index](#index)
 
 All KAF documents have a root element <KAF> which has the following attributes: 
 * xml:lang: language identifier .
@@ -36,12 +47,14 @@ Example:
 >      <!--- ... --->
 >     </KAF> 
 
-
+---
 # KAF Header <span id="kaf-header"></span>
+[Back to index](#index)
 
 KAF documents may have a header for describing information about the document, such as its original name, URI or a list of the linguistic processors which generated the KAF document. The KAF header is represented within the <kafHeader> element, which is optional but highly recommended. The header element has three sub-elements:
 
-## fileDesc element
+## fileDesc element <span id="filedesc"></span>
+[Back to index](#index)
 
 <fileDesc> is an empty element containing information about the computer document itself. It has the following attributes:
 title: the title of the document (optional).
@@ -55,7 +68,9 @@ title: the title of the document (optional).
 Example:
 >     <fileDesc title="3.2012" author="casa400" filename="residence_hostal" filetype="PDF" pages="19" />
 
-## public element
+## public element <span id="public-elem"></span>
+[Back to index](#index)
+
 <public> is an empty element which stores public information about the document, such as its URI. It has the following attributes:
 
 * publicId: a public identifier (for instance, the number inserted by the capture server) (optional). 
@@ -65,7 +80,8 @@ Example:
 
 >     <public publicId="3.3012" uri="http://casa400.com/docs/residence.pdf" />
 
-## Linguistic Processors
+## Linguistic Processors <span id="ling-proc"></span>
+[Back to index](#index)
 
 The header also stores the information about which linguistic processors produced the KAF document, described under <linguisticProcessors> elements. There can be several <linguisticProcessors> elements, one per KAF layer. KAF layers correspond to the top-level elements of the documents, such as “text”, “terms”, “deps” etc.
 Each <linguisticProcessors> element contains one or several <lp> elements, each one describing one specific linguistic processor. <lp> elements have the following attributes:
@@ -88,7 +104,9 @@ Example:
 >       <lp name="kybot_NE" version="0.1" timestamp="200120626_00:10:19Z"/>
 >     </linguisticProcessors>
 
-## Header example
+## Header example <span id="header-example"></span>
+[Back to index](#index)
+
 Full example of a KAF header:
 
 >     <kafHeader>
@@ -107,8 +125,10 @@ Full example of a KAF header:
 >        </linguisticProcessors> 
 >     </kafHeader> 
 
-
+---
 # Wordforms <span id="wordforms"></span>
+[Back to index](#index)
+
 After the tokenization step, all word forms are annotated within the <text> element, and each form is enclosed by a <wf> element. These elements have the following attributes:
 
 * wid: the id for the word form (unique in the file).
@@ -134,8 +154,10 @@ Examples of word level annotations:
 >       <wf wid="w11" offset="59" length="1" sent="1" para="1">.</wf>
 >     </text>
 
-
+---
 # Terms <span id="terms"></span>
+[Back to index](#index)
+
 Terms refer to previous word forms (and groups multi-words) and attach lemma, part of speech, synset and name entity information.
 <term> elements have the following attributes:
 *	tid: unique identifier, starting with `t´
@@ -161,6 +183,8 @@ Terms refer to previous word forms (and groups multi-words) and attach lemma, pa
 * span: this element spans the target word. Target elements are used to refer to the target word, using word ids (wid). If the term is a multiword, multiple target elements are used.
 
 ## Part-of-speech codes <span id="pos"></span>
+[Back to index](#index)
+
 The pos attribute must consist of one single letter from the following set:
 <table>
 <tr>
@@ -182,6 +206,7 @@ The pos attribute must consist of one single letter from the following set:
 
 
 ## Sentiment features <span id="senti"></span>
+[Back to index](#index)
 
 The term layer represents sentiment information which is context-independent and that can be found in a sentiment lexicon. It is related to concepts expressed by words/ terms (e.g. beautiful) or multi-word expressions (e. g. out of order). We provide possibilities to store sentiment information at word level and at sense/synset level. In the latter case, the sentiment information is included in the “external_reference” section and a WSD process may identify the correct sense with its sentiment information. The extension contains the following information categories.
 
@@ -271,6 +296,8 @@ sentiment_product_feature=””
 >     </term>
 
 ## External References <span id="ext-ref"></span>
+[Back to index](#index)
+
 The optional `<externalReferences>` element is used to associate terms to external lexical or semantic resources, such as elements of a Knowledge base: semantic lexicon  (like WordNet) or an ontology. It consists of several <externalRef> elements, one per association.
 The `<externalRef>` elements may be nested, meaning that each externalRef refines the relation expressed by the parent element.
 
@@ -295,6 +322,8 @@ Examples of valid patterns are: “12345678-n”, “017403-v”, etc.
 * confidence (optional): a floating number between 0 and 1. Indicates the confidence weight of the association.
 
 ## Compound Terms <span id="compound"></span>
+[Back to index](#index)
+
 Compound terms can be represented in KAF by including `<component>` elements within `<term>` elements. For example, the Dutch term landbouwbeleid (English: agriculture policy) would look like this:
 
 >     <term tid="t7" head="t7.1" lemma="landbouwbeleid" pos="N" type="open">
@@ -318,6 +347,8 @@ The `<component>` elements have the following attributes:
 Components of compound terms should all have the term identifier of the whole word before the full stop, and an integer after it, increasing in linear order.
 
 ## Multiword Terms <span id="multiword"></span>
+[Back to index](#index)
+
 Multiword terms can be represented in KAF by including more than one `<target>` element within `<term>` elements. As the compound terms, multiwords have `<component>` elements.
 
 For example, two terms “Prime” and “Minister”, before the analysis, are showed below:
@@ -364,7 +395,7 @@ The `<component>` elements have the following attributes:
 
 Components of multiword terms should all have the term identifier of the whole word before the full stop, and an integer after it, increasing in linear order.
 
-## Examples of term annotation <span id="examples-terms"></span>
+## Examples of term annotation <span id="terms-example"></span>
 >     <terms>
 >       <term tid="t1" lemma="John" pos="R">
 >         <span><target id="w1"/></span>
@@ -421,7 +452,11 @@ Components of multiword terms should all have the term identifier of the whole w
 >       </term>
 >     </terms>
 
-# Dependencies
+---
+
+# Dependencies <span id="dependencies"></span>
+[Back to index](#index)
+
 Dependencies represent dependency relations among terms. Each dependency is represented by an empty <dep> element and span previous terms. The <dep> element has the following attributes:
 
 * from: term id of the source element 
@@ -460,7 +495,10 @@ Example of dependency relation annotations:
 >       <dep from="t8" to="t2" rfunc="iobj" />
 >     </deps>
 
-# Chunks
+---
+
+# Chunks <span id="chunks"></span>
+[Back to index](#index)
 
 Chunks are noun, verb or prepositional phrases, spanning terms.
 `<chunk>` elements have the following attributes: 
@@ -502,7 +540,11 @@ Example of chunk annotations:
 >       </chunk>
 >     </chunks>
 
-# Named Entities
+---
+
+# Named Entities <span id="nerc"></span>
+[Back to index](#index)
+
 A named entity is a term (or a multiword) that clearly identifies one item. The optional Named Entity layer is used to reference terms that are named entities. 
 The Named Entity layer may be used either for referencing single mentioned entities or for referencing multi-mentioned entities: in the latter case, the layer creates clusters of term spans, which we call mentions, each mention referencing the same entity. 
 
@@ -610,7 +652,7 @@ Example
 >       </entity>
 >     </entities>
 
-## Examples of entity annotation
+## Examples of entity annotation <span id="entity-example"></span>
 ### Example 1
 >     <entities>
 >       <entity type=”person” eid=”e1”>
@@ -701,7 +743,11 @@ After breakfast at the Elia Beach Hotel, I and my wife had a walk to Mykonos. Th
 >       </entity>
 >     </entities>
 
-# Coreferences
+---
+
+# Coreferences <span id="coref"></span>
+[Back to index](#index)
+
 The optional coreference layer creates clusters of term spans (which we call mentions) which share the same referent. Coreferences are intended to be used for clustering mentions that are not Named Entities. 
  A `<coref>` element represents a mention cluster, and within `<coref>` each mention is represented by a `<span>` element (which groups term mentions using `<target>` elements). Additionally, one `<target>` element within the `<span>` may have an attribute “head” with value “yes” to represent the fact that this particular term is the head of the mention.
  `<coref>` element has the following attribute:
@@ -710,7 +756,7 @@ the `<span>` element has as many `<target>` elements. The `<target>` element has
 * id (optional): tid that refers to the target term.
 * head (optional): a “yes” value indicates that the term is the head of the mention.
 
-## Example of coreference annotation
+## Example of coreference annotation <span id="coref-example"></span>
 ### Example 1
 >     <coreferences>
 >       <coref coid="co1">
@@ -770,7 +816,11 @@ After breakfast at the Elia Beach Hotel, I and my wife had a walk to Mykonos. Th
 >       </coref>
 >     </coreferences> 
 
-# Features of sentiment analysis
+---
+
+# Features of sentiment analysis <span id="features"></span>
+[Back to index](#index)
+
 Features of hotels may be properties (like cleanliness. location, view) or categories (like rooms, bathrooms, staff). A property is an abstract feature (i.e. view and location), a category instead is a more concrete and real feature (i.e. staff and rooms). A category may have a relation with a properties (i.e. the view in the rooms is good). In that case, the relation will be included in the <relations> layer. Properties don’t have relation with categories (i.e. “the room in the view” does not make sense)
 
 `<features>` element may contain a `<properties>` element and a `<categories>` element..
@@ -855,7 +905,11 @@ Nothing special really. Comfortable and clean but very boring decor in compariso
 >       </categories>
 >     </features>
 
-# Relations
+---
+
+# Relations  <span id="relations"></span>
+[Back to index](#index)
+
 Relation between entities and/or features.
 
 Two entities may have a relation with a degree of confidence. 
@@ -934,7 +988,11 @@ Example
 >       <relation from=’p1’ to=’c1/> // confidence = 100%
 >     </relations>
 
-# Opinions
+---
+
+# Opinions <span id="opinions"></span>
+[Back to index](#index)
+
 The sentiment related information in KAF is represented at two levels: the (already existing) term layer and a (new) opinion layer. The term layer represents information copied from an external source like the sentiment lexicon. Information can be stored at both word and sense-synset level. Sentiment information in the term layer is the building block for the sentiment analysis tool which then tries to generate information needed to fill the slots (opinion holder, opinion target, opinion epression) of an opinion triplet. These triplets are represented in the opinion layer. Starting from these triplets, final sentiment analysis results can be calculated.
 Basic forms of sentiment analysis where polarity is aggregated at sentence or document level may ignore the opinion layer triplets and make use of the term level sentiment only. In these cases (for example, polarity classification of product reviews) , opinion target (i. e. the product) and opinion holder (i. e. the reviewer) are known on beforehand. However, when more complex sentiment analysis is performed, the opinion triplets are needed. An example of such an analysis, is product feature-based SA where the target of the opinion is not just the product but some specific feature of the product. Another example concerns the analysis of , for example, news or blogs where different people (i. e. opinion holders) may have different opinions about different targets. In those cases, aggregation of the polarity values found in the text, is not enough.
 
@@ -1023,7 +1081,7 @@ They had a nightmare with Hilton Hotel Paris
 >       </opinion_expression>
 >     </opinion>
 
-## Ways of working with the sentiment-related KAF layers
+## Ways of working with the sentiment-related KAF layers <span id="opinions-ways"></span>
 
 ### Shallow polarity aggregation
 The most shallow sentiment analysis process uses the sentiment information of the term layer that comes from a polarity lexicon. The polarity information is processed with or without WSD and (with or without WSD) , applying polarity shifting and intensification rules. The results are not stored in any KAF layer but aggregated - depending on the end-user requirements – up to the level of e.g. chunck, sentence , paragraph, document, set of documents, etc. For example, the hotel is not(shifter) expensive(negative) but not(shifter) clean(positive) and not(shifter) welllocated( positive) either results in +1(positive) and -2(negative) for this sentence.
