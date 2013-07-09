@@ -855,3 +855,186 @@ Nothing special really. Comfortable and clean but very boring decor in compariso
 >       </categories>
 >     </features>
 
+# Relations
+Relation between entities and/or features.
+
+Two entities may have a relation with a degree of confidence. 
+For example: “Bill Clinton lives in New York”
+* Bill Clinton is a Person
+* New York is a Location
+There can be relations between entities and features with a degree of confidence.
+For example: “The rooms in the NH Hotel are expensive.”
+* NH Hotel is an Organization (with subtype company)
+* Room is a Category (sub element of the features layer)
+
+Furthermore, there can be relations between features, from a category and a property.
+For example: “Services in the rooms are good.”
+* Service is a Property
+* Room is a Category (sub element of the features layer)
+
+The degree of confidence may be provided using different approaches and processors. For example, if two entities occur in the same sentence, a processor may assign a low confidence score. If they appear in the same chunk, a processor may assign a higher confidence score. If a linguistic processor detects a dependency relation, it may assign a higher score, as it happens, for example, in the previous sample for  the named entities  “Bill Clinton” and “New York”. 
+An element <relation> contains these attributes:
+* rid: the unique identifier of the relation between two entities
+* from: entity/category/property id of the source element
+* to: entity/category/property id of the target element
+* confidence: (optional): a floating number between 0 and 1. Indicates the confidence weight of the relation
+Example
+
+“Bill Clinton lives in New York”
+
+>     <entities>
+>       <entity type=’person’ eid=”e1”>
+>         // Bill Clinton
+>         ...
+>       </entity>
+>       <entity type=’location’ eid=”e2”>
+>         // New York
+>       </entity>
+
+>       ...
+>     </entities>
+>     <relations>
+>       <relation from=’e1’ to=’e2/> // confidence = 100%
+>     </relations>
+
+
+“The rooms in the NH Hotel are expensive.”
+
+>     <entities>
+>       <entity type=’organization’ subtype=’company’ eid=”e1”>
+>         // NH HOTEL
+>       </entity>
+>     </entities>
+>     <features>
+>       <categories>
+>         <category cid=”c1”>
+>           // ROOMS
+>         </category>
+>       </categories>
+>     </features>
+>     <relations>
+>       <relation from=’c1’ to=’e1/> // confidence = 100%
+>     </relations>
+
+“Services in the rooms are good..”
+
+>     <features>
+>       <properties>
+>         <property pid=”p1”>
+>           // SERVICES
+>         </property>
+>       </properties>
+>       <categories>
+>         <category cid=”c1”>
+>           // ROOMS
+>         </category>
+>       </categories>
+>     </features>
+>     <relations>
+>       <relation from=’p1’ to=’c1/> // confidence = 100%
+>     </relations>
+
+# Opinions
+The sentiment related information in KAF is represented at two levels: the (already existing) term layer and a (new) opinion layer. The term layer represents information copied from an external source like the sentiment lexicon. Information can be stored at both word and sense-synset level. Sentiment information in the term layer is the building block for the sentiment analysis tool which then tries to generate information needed to fill the slots (opinion holder, opinion target, opinion epression) of an opinion triplet. These triplets are represented in the opinion layer. Starting from these triplets, final sentiment analysis results can be calculated.
+Basic forms of sentiment analysis where polarity is aggregated at sentence or document level may ignore the opinion layer triplets and make use of the term level sentiment only. In these cases (for example, polarity classification of product reviews) , opinion target (i. e. the product) and opinion holder (i. e. the reviewer) are known on beforehand. However, when more complex sentiment analysis is performed, the opinion triplets are needed. An example of such an analysis, is product feature-based SA where the target of the opinion is not just the product but some specific feature of the product. Another example concerns the analysis of , for example, news or blogs where different people (i. e. opinion holders) may have different opinions about different targets. In those cases, aggregation of the polarity values found in the text, is not enough.
+
+
+The `<opinion>` layer has one attribute: 
+* oid:  the unique identifier of the opinion
+
+The `<opinion>` layer consists of the following subelement:
+* opinion_holder:  whose opinion: speaker or some actor in the text
+* opinion _target :  about what
+* opinion_expression: the expression
+
+`<opinion_holder>` and <opinion_target> elements have the following sub-element:
+* span: this element spans the target  term. Target elements are used to refer to the target term,, using term ids (tid). If the term is a multiword, multiple target elements are used.
+
+
+`<opinion_expression>` has the following attributes:
+* polarity:  refers to the positive or negative orientation of the expression
+* strength:  refers to the strength of the expression
+* subjectivity:  refers to whether an expression is subjective or not
+* sentiment_semantic_type:  refers to sentiment related semantic types like emotion, judgment, belief, speculation
+* sentiment_product_feature :  refers to specific features of entities, to be used in feature/aspect-based sentiment analysis
+
+The fillers of the three elements (holder, target, type) can be found in one sentence or in different ones (cf. ex. 1). Moreover, one sentence can contain multiple opinion triplets (cf. ex. 2).
+
+**Example**
+
+(1)
+Vicky Masing,`"http://twitter.com/VickyMasing/statuses/245094342799286273"`,2012-09-10T10:13:24Z,"english","Fountain of Bellagio Las Vegas. One has got to witness that magical show. Definitely beautiful, definitely mesmerizing."
+
+**opinion expression:** Definitely beautiful, definitely mesmerizing.<br/>
+**polarity:** positive <br/>
+**strength:** strong <br/>
+**sentiment_semantic_type:** evaluation <br/>
+**sentiment_product_feature:** ”” <br/>
+**opinion holder:** Speaker/Writer <br/>
+**opinion target:** Fountain of Bellagio Las Vegas <br/>
+
+(2)
+We stayed at The Toren as a transit hotel for our trip from saudi arabia to USA, the hotel was just amazing in all aspects,
+the service was great, the people working their were really helpful and nice, the food at the breakfast was delicious and
+fresh and the location is great, very near to tram stops, the central station, Shopping...
+
+**opinion expression:**		really helpful and nice <br/>
+**polarity:**				positive <br/>
+**strength:**				strong <br/>
+**sentiment_semantic_type:**		evaluation<br/>
+**sentiment_product_feature:**	staff<br/>
+**opinion holder:**		Speaker/Writer<br/>
+**opinion target:**			people working there<br/>
+
+**opinion expression:**		delicious <br/>
+**polarity:**				positive <br/>
+**strength:**			strong <br/>
+**sentiment_semantic_type:**		evaluation <br/>
+**sentiment_product_feature:**	breakfast <br/>
+**opinion holder:**			Speaker/Writer <br/>
+**opinion target:**			the food at the breakfast <br/>
+
+(N.B. there are more opinion triplets in this fragment than the ones given here).
+
+### KAF Example
+
+They had a nightmare with Hilton Hotel Paris
+
+> <opinion oid=”o1”>
+>   <opinion_holder type="" >
+>     <span>
+>       <target id="t1"/>
+>     </span>
+>       </opinion_holder>
+>       <opinion_target>
+>         <span>
+>           <target id=”t6”/>
+>           <target id=”t7”/>
+>           <target id=”t8”/>
+>         </span>
+>       </opinion_target>
+>       <opinion_expression polarity="negative" strength="strong" 
+>             subjectivity="subjectivity" sentiment_semantic_type="evaluation"
+>             sentiment_product_feature=””>
+>         <span>
+>           <target id=”t3”/>
+>           <target id=”t4”/>
+>         </span>
+>       </opinion_expression>
+>     </opinion>
+
+## Ways of working with the sentiment-related KAF layers
+
+### Shallow polarity aggregation
+The most shallow sentiment analysis process uses the sentiment information of the term layer that comes from a polarity lexicon. The polarity information is processed with or without WSD and (with or without WSD) , applying polarity shifting and intensification rules. The results are not stored in any KAF layer but aggregated - depending on the end-user requirements – up to the level of e.g. chunck, sentence , paragraph, document, set of documents, etc. For example, the hotel is not(shifter) expensive(negative) but not(shifter) clean(positive) and not(shifter) welllocated( positive) either results in +1(positive) and -2(negative) for this sentence.
+
+### Analysis with opinion expressions, targets and holders
+More complex sentiment analysis makes use of the term and opinion layer. Polarity information of the terms is processed and shifting and intensification rules are applied. The  sentiment analysis process then exploits , like , for example, syntactic rules to find the opinion holder and target. The results of this process are stored in the opinion layer. For example, the hotel is not(shifter) expensive(negative) but not(shifter) clean(positive) and not(shifter) well-located(positive) either results in 3 opinion triplets:
+* `opinion1: [[ holder: default] [expression(not expensive): [polarity: positive] [strength: average]] [target : hotel ]].`
+* `opinion2: [[ holder: default] [expression(not clean): [polarity: negative] [strength: average]] [target : hotel ]].`
+* `opinion3: [[ holder: default] [expression(not well-located): [polarity: negative] [strength: average]] [target : hotel ]].`
+
+The relation of the word “hotel” in this sentence and a specific hotel in the entity layer is established by overlapping spans in the term layer.
+Again, how the information is further processed, e.g. aggregation of different opinions about one target or aggregations of different opinions from one holder, depends on the end-user requirements and the results are not stored KAF.
+
+
