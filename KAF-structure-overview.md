@@ -7,6 +7,12 @@ The remarkable layers and elements are the following:
 2. [KAF Header](#kaf-header)
 3. [WordForms](#wordforms)
 4. [Terms](#terms)
+    1. [Part-of-Speech codes](#pos)
+    + [Sentiment features](#senti)
+    + [External references](#ext-ref)
+    + [Compound terms](#compound)
+    + [Multiword terms](#multiword)
+    + [Examples of term annotation](#examples-terms)
 5. [Dependencies](#dependencies)
 6. [Chunks](#chunks)
 7. [Named entities](#nerc)
@@ -154,7 +160,28 @@ Terms refer to previous word forms (and groups multi-words) and attach lemma, pa
 `<term>` elements have the following sub-element:
 * span: this element spans the target word. Target elements are used to refer to the target word, using word ids (wid). If the term is a multiword, multiple target elements are used.
 
-## Sentiment features
+## Part-of-speech codes <span id="pos"></span>
+The pos attribute must consist of one single letter from the following set:
+<table>
+<tr>
+<td> N	</td><td> common noun <td> V </td><td> verb </td>
+</tr>
+<tr>
+<td>R </td><td>	proper noun </td><td>	P </td><td>	preposition</td>
+</tr>
+<tr>
+<td>Q</td><td>	Pronoun	  </td><td>      A</td><td>	adverb</td>
+</tr>
+<tr>
+<td>D	</td><td>Determiner</td><td>	C	</td><td>conjunction</td>
+</tr>
+<tr>
+<td>G</td><td>	Adjective</td><td>	O</td><td>	other</td>
+</tr>
+</table>
+
+
+## Sentiment features <span id="senti"></span>
 
 The term layer represents sentiment information which is context-independent and that can be found in a sentiment lexicon. It is related to concepts expressed by words/ terms (e.g. beautiful) or multi-word expressions (e. g. out of order). We provide possibilities to store sentiment information at word level and at sense/synset level. In the latter case, the sentiment information is included in the “external_reference” section and a WSD process may identify the correct sense with its sentiment information. The extension contains the following information categories.
 
@@ -242,4 +269,155 @@ sentiment_product_feature=””
 >         </externalRef>
 >       </externalReferences>
 >     </term>
+
+## External References <span id="ext-ref"></span>
+The optional `<externalReferences>` element is used to associate terms to external lexical or semantic resources, such as elements of a Knowledge base: semantic lexicon  (like WordNet) or an ontology. It consists of several <externalRef> elements, one per association.
+The `<externalRef>` elements may be nested, meaning that each externalRef refines the relation expressed by the parent element.
+
+<externalRef> elements have the following attributes:
+
+* resource (required): indicates the identifier of the resource referred to with the following format: “resource_language_version”
+i.e. wn_en_15, wn_it_30, wn_de_18
+* reference (required): code of the referred element. For example, If the element is a synset of some version of WordNet, it follows the pattern:
+[0-9]+-[nvars]
+i.e. 2345-n, 662345-v, …
+which is a string composed by two fields separated by a dash. The two fields are the following: 
+* Synset identifier composed by digits. 
+* POS character: 
+    * n	noun 
+    * v	verb 
+    * a	adjective 
+    * r	adverb 
+Examples of valid patterns are: “12345678-n”, “017403-v”, etc.
+* reftype (optional): indicates the kind of relation the externalRef is expressing. reftype attribute is dependent on the kind on the external reference. For Wordnet it may have  values like ’sc_DomainOf’, ’sc_SubclassOf’, etc. An empty reftype would indicate a direct relationship.
+* status (optional): indicates the status of the relationship.
+* source (optional): the name of the process which created the external reference.
+* confidence (optional): a floating number between 0 and 1. Indicates the confidence weight of the association.
+
+## Compound Terms <span id="compound"></span>
+Compound terms can be represented in KAF by including `<component>` elements within `<term>` elements. For example, the Dutch term landbouwbeleid (English: agriculture policy) would look like this:
+
+>     <term tid="t7" head="t7.1" lemma="landbouwbeleid" pos="N" type="open">
+>       <span><target id="w7"/></span>
+>       <component id="t7.1" lemma="landbouw" pos="N">
+>         <externalReferences>...</externalReferences>
+>       </component>
+>       <component id="t7.2" lemma="beleid" pos="N">
+>         <externalReferences>...</externalReferences>
+>       </component>
+>       <externalReferences>...</externalReferences>
+>     </term>
+
+The `<component>` elements have the following attributes:
+
+* id: unique identifier 
+* lemma: lemma of the term 
+* pos: part of speech 
+* case: declension case (apparently optional) 
+
+Components of compound terms should all have the term identifier of the whole word before the full stop, and an integer after it, increasing in linear order.
+
+## Multiword Terms <span id="multiword"></span>
+Multiword terms can be represented in KAF by including more than one `<target>` element within `<term>` elements. As the compound terms, multiwords have `<component>` elements.
+
+For example, two terms “Prime” and “Minister”, before the analysis, are showed below:
+Example 
+>     <term tid="t5" lemma="Prime" pos="N" type="open">
+>       <span>
+>        <target id="w5"/>
+>       </span>
+>       <externalReferences>...</externalReferences>
+>     </term>
+>     <term tid="t6" lemma="Minister" pos="N" type="open">
+>       <span>
+>         <target id="w6"/>
+>       </span>
+>       <externalReferences>...</externalReferences>
+>     </term>
+
+
+After the multiword analysis, they become:
+
+>     <term tid="t5" lemma="Prime_Minister" pos="N" head=”t5.2” type="open">
+>       <span>
+>         <target id="w5"/>
+>         <target id="w6"/>
+>       </span>
+>       <component id=”t5.1” lemma =”Prime”>
+>         <externalReferences>...</externalReferences>
+>       </component>
+>       <component id=”t5.2” lemma =”Minister”/>
+>         <externalReferences>...</externalReferences>
+>       </component>
+>       <externalReferences>...</externalReferences>
+>     </term>
+
+
+All the layers referring to t4 and t5 will be updated. 
+
+The `<component>` elements have the following attributes:
+
+* id: unique identifier 
+* lemma: lemma of the term 
+* pos: part of speech 
+* case: declension case (apparently optional) 
+
+Components of multiword terms should all have the term identifier of the whole word before the full stop, and an integer after it, increasing in linear order.
+
+## Examples of term annotation <span id="examples-terms"></span>
+>     <terms>
+>       <term tid="t1" lemma="John" pos="R">
+>         <span><target id="w1"/></span>
+>       </term>
+>  
+>       <term tid="t2" type="open"  lemma="teach" pos="V">
+>         <span><target id="w2"/></span>
+>         <externalReferences>
+>           <externalRef resource="WN-1.7" reference="eng-17-00861095-v" confidence="0.80">
+>               <externalRef resource="ontology" reference="Teach" reftype="SubClassOf">
+>               <externalRef resource="ontology" reference="Human" reftype="agent"/>
+>               <externalRef resource="ontology" reference="Human" reftype="patient"/>
+>             </externalRef>
+>           </externalRef>
+>           <externalRef resource="WN-1.7" reference="eng-17-00859568-v" confidence="0.20"/>
+>           <externalRef resource="WN-1.7" reference="eng-17-00859568-v" confidence="0.20"/>
+>         </externalReferences>
+>       </term>
+
+>       <term tid="t3" type="open"  lemma="mathematics" pos="N">
+>         <span><target id="w3"/></span>
+>         <externalReferences>
+>           <externalRef resource="WN-1.7" reference="eng-17-04597590-n" confidence=“0.99”/>
+>         </externalReferences>
+>       </term>
+
+>       <term tid="t4" lemma="20" pos="N">
+>         <span><target id="w4"/></span>
+>       </term>
+>       <term tid="t5" type="open" lemma="minute" pos="N">
+>         <span><target id="w5"/></span>
+>       </term>
+>  
+>       <term tid="t5" type="close" lemma="every" pos="D">
+>         <span><target id="w6"/></span>
+>       </term>
+
+>       <term tid="t6" lemma="Monday" pos="N">
+>         <span><target id="w7"/></span>
+>         <externalReferences>
+>           <externalRef resource="WN-1.7" reference="eng-17-12557842-n" confidence=“0.99”/>
+>         </externalReferences>
+>       </term>
+
+>       <term tid="t7" type="close" lemma="in" pos="P">
+>         <span><target id="w8"/></span>
+>       </term>
+
+>       <term tid="t8" lemma="New_York" pos="R">
+>         <span>
+>           <target id="w9"/>
+>           <target id="w10"/>
+>         </span>
+>       </term>
+>     </terms>
 
