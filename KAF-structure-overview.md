@@ -700,3 +700,73 @@ After breakfast at the Elia Beach Hotel, I and my wife had a walk to Mykonos. Th
 >         </span>
 >       </entity>
 >     </entities>
+
+# Coreferences
+The optional coreference layer creates clusters of term spans (which we call mentions) which share the same referent. Coreferences are intended to be used for clustering mentions that are not Named Entities. 
+ A `<coref>` element represents a mention cluster, and within `<coref>` each mention is represented by a `<span>` element (which groups term mentions using `<target>` elements). Additionally, one `<target>` element within the `<span>` may have an attribute “head” with value “yes” to represent the fact that this particular term is the head of the mention.
+ `<coref>` element has the following attribute:
+* coid: unique id, starting with the prefix “co”
+the `<span>` element has as many `<target>` elements. The `<target>` element has the following attribute:
+* id (optional): tid that refers to the target term.
+* head (optional): a “yes” value indicates that the term is the head of the mention.
+
+## Example of coreference annotation
+### Example 1
+>     <coreferences>
+>       <coref coid="co1">
+>         <!-- I -->
+>         <span >
+>           <target id="t8" head=”yes”/>
+>         </span>
+>         <!-- we -->
+>         <span>
+>           <target id="t18"/>
+>         </span>
+>       </coref>
+>       <coref coid="co2">
+>         <!—my wife -->
+>         <span >
+>           <target id="t10"/>
+>           <target id="t11" head=”yes”/>
+>         </span>
+>         <!-- we -->
+>         <span>
+>           <target id="t18"/>
+>         </span>
+>       </coref>
+>     </coreferences>
+
+### Example 2
+After breakfast at the Elia Beach Hotel, I and my wife had a walk to Mykonos. There we were picked up and driven to Piraeus Port, where we had lunch with Mr. Vernicos at the Marine Club.
+>     <coreferences>
+>       <coref coid="co1">
+>         <!-- I -->
+>         <span >
+>           <target id="t8" head=”yes”/>
+>         </span>
+>         <!-- we -->
+>         <span>
+>           <target id="t18"/>
+>         </span>
+>         <!-- we -->
+>         <span>
+>           <target id="t28"/>
+>         </span>
+>       </coref>
+>       <coref coid="co2">
+>         <!—my wife -->
+>         <span >
+>           <target id="t10"/>
+>           <target id="t11" head=”yes”/>
+>         </span>
+>         <!-- we -->
+>         <span>
+>           <target id="t18"/>
+>         </span>
+>         <!-- we -->
+>         <span>
+>           <target id="t28"/>
+>         </span>
+>       </coref>
+>     </coreferences> 
+
