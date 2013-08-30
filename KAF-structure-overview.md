@@ -944,6 +944,7 @@ categories (i.e. "the room in the view" does not make sense)
 `<properties>` element contains one or more `<property>` elements. A `<property>` element has the following attributes:
 * pid: the unique identifier of the property
 * lemma: lemma of the property
+
 `<categories>` element contains one or more `<category>` elements. 
 
 A `<category>` element has the following attributes:
