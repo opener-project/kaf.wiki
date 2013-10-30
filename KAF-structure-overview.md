@@ -655,7 +655,55 @@ In a Penn Treebank format, its parse tree is the following (heads are marked wit
 
 `(S (NP (DET The) *(NN dog)) *(VP *(V ate) (NP ((DET the) *(NN cat)))) (. .))`
 
+```xml
+<constituents>
+  <tree>
+    <!-- Non-terminals -->
+    <nt id="nter0"  label="ROOT"/>
+    <nt id="nter1"  label="S"/>
+    <nt id="nter2"  label="NP"/>
+    <nt id="nter3"  label="VP"/>
+    <nt id="nter4"  label="V"/>
+    <nt id="nter5"  label="NP"/>
+    <nt id="nter6"  label="DET"/>
+    <nt id="nter7"  label="NN"/>
+    <nt id="nter8"  label="DET"/>
+    <nt id="nter9"  label="NN"/>
+    <nt id="nter10" label="."/>
+    <!-- Terminals -->
+    <!-- The -->
+    <t id="ter1"><span><target id="t1"/></span></t>
+    <!-- dog -->
+    <t id="ter2"><span><target id="t2"/></span></t>
+    <!-- ate -->
+    <t id="ter3"><span><target id="t3"/></span></t>
+    <!-- the -->
+    <t id="ter4"><span><target id="t4"/></span></t>
+    <!-- cat -->
+    <t id="ter5"><span><target id="t5"/></span></t>
+    <!-- . -->
+    <t id="ter6"><span><target id="t6"/></span></t>
 
+    <!-- tree edges. Note: order is important! -->
+    <edge id="tre1" from="nter1" to="nter0"/>             <!-- ROOT <- S -->
+    <edge id="tre2" from="nter2" to="nter1"/>             <!-- S <- NP -->
+    <edge id="tre3" from="nter6" to="nter2"/>             <!-- NP <- DET -->
+    <edge id="tre4" from="ter1" to="nter6"/>              <!-- DET <- The -->
+    <edge id="tre5" from="nter7" to="nter2" head="yes"/>  <!-- NP <- NN (head) -->
+    <edge id="tre6" from="ter2" to="nter7"/>              <!-- NN <- dog -->
+    <edge id="tre7" from="nter3" to="nter1" head="yes"/>  <!-- S  <- VP (head) -->
+    <edge id="tre8" from="nter4" to="nter3" head="yes"/>  <!-- VP <- V (head) -->
+    <edge id="tre9" from="ter3" to="nter4"/>              <!-- V  <- ate -->
+    <edge id="tre10" from="nter5" to="nter3"/>            <!-- VP <- NP -->
+    <edge id="tre11" from="nter8" to="nter5"/>            <!-- NP <- DET -->
+    <edge id="tre12" from="ter4" to="nter8"/>             <!-- DET <- the -->
+    <edge id="tre13" from="nter9" to="nter5" head="yes"/> <!-- NP <- NN (head) -->
+    <edge id="tre14" from="ter5" to="nter5"/>             <!-- NN <- cat -->
+    <edge id="tre15" from="ter6" to="nter10"/>            <!-- . <- . -->
+    <edge id="tre16" from="nter10" to="nter1"/>           <!-- S <- . -->
+  </tree>
+</constituents>
+```
 
 # Named Entities <span id="nerc"></span>
 [Back to index](#index)
