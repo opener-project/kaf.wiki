@@ -610,6 +610,52 @@ Example of chunk annotations:
 </chunks>
 ```
 
+# Constituent Parsing <span id="constituents"></span>
+[Back to index](#index)
+
+This layer represent the output of constituency analysis parsers, i.e., full
+syntactic tree of sentences. The top element of the layer is
+`<constituency>`, and each sentence (parse tree) is represented by a
+`<tree>` element. Inside each `<tree>`, there are three types
+of elements:
+
+* `<nt>` elements representing non-terminal nodes.
+* `<t>` elements representing terminal nodes.
+* `<edge>` elements representing in-tree edges.
+
+The `<nt>` element represents the internal nodes of the parse
+tree. It has the following attribute:
+
+* id (required): unique identifier starting with the prefix ``nter'';
+* label (required): the category label of the node (for instance, 'S', 'NP', 'VP', etc).
+
+The `<t>` element represents the leaf nodes of the parse tree. It has the following attributes:
+
+* id (required): unique identifier starting with the prefix ``ter'';
+
+The `<t>` element contains a `<span>` element pointing to the `term` layer.  Each `<span>` contains one or more `<target>` elements, with the following attributes:
+
+* id (required): id of the target term.
+
+The `<edge>` element links child nodes with its parent. It has the following attribute:
+
+* id (optional) unique identifier starting with the prefix ``tre'' (tree edge);
+* from (required): id of the child node. The child node can be a terminal or a non-terminal.
+* to (required): id of the parent node. The parent node is a non-terminal.
+* head (optional): a "yes" value indicates that the child node
+  is the head constituent of the sub-tree pointed by the parent node.
+
+Note that the order in which the `<edge>` elements appear in the XML
+document is important. Given the sentence:
+
+`The dog ate the cat.`
+
+In a Penn Treebank format, its parse tree is the following (heads are marked with an asterisk):
+
+`(S (NP (DET The) *(NN dog)) *(VP *(V ate) (NP ((DET the) *(NN cat)))) (. .))`
+
+
+
 # Named Entities <span id="nerc"></span>
 [Back to index](#index)
 
