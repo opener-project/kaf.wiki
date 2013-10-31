@@ -329,14 +329,16 @@ sentiment_product_feature=""
     sentiment_semanrtic_type="behaviour/trait"
     sentiment_product_feature="" />
   <span>
-    <id>w2</id>
+    <target id="w2"/>
   </span>
   <externalReferences/>
 </term>
 
 <term tid="t5" lemma="warm" pos="G" type="open">
   <sentiment/>
-  <span> <id>w5</id></span>
+  <span>
+    <target id="w5"/> 
+  </span>
   <externalReferences>
     <externalRef resource="WN-ENG" ref="c_1009" conf="0.38">
       <sentiment resource="VUA_polarityLexicon_synset" polarity="positive" strength="average"
