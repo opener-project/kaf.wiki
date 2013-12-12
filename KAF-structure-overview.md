@@ -658,7 +658,7 @@ In a Penn Treebank format, its parse tree is the following (heads are marked wit
 `(S (NP (DET The) *(NN dog)) *(VP *(V ate) (NP ((DET the) *(NN cat)))) (. .))`
 
 ```xml
-<constituents>
+<constituency>
   <tree>
     <!-- Non-terminals -->
     <nt id="nter0"  label="ROOT"/>
@@ -704,7 +704,7 @@ In a Penn Treebank format, its parse tree is the following (heads are marked wit
     <edge id="tre15" from="ter6" to="nter10"/>            <!-- . <- . -->
     <edge id="tre16" from="nter10" to="nter1"/>           <!-- S <- . -->
   </tree>
-</constituents>
+</constituency>
 ```
 
 # Named Entities <span id="nerc"></span>
