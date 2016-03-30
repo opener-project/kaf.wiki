@@ -114,12 +114,12 @@
 >         <target id="w12"/>
 >        </span>
 >       </term>
->       <term tid="t12" type="open" lemma="comparison" pos="N"
+>       <term tid="t12" type="open" lemma="comparison" pos="N">
 >        <span>
 >         <target id="w13"/>
 >        </span>
 >       </term>
->       <term tid="t13" type="close" lemma="to" pos="P"
+>       <term tid="t13" type="close" lemma="to" pos="P">
 >        <span>
 >         <target id="w14"/>
 >        </span>
